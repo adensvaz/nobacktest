@@ -11,42 +11,49 @@
 <line x1="56" x2="700" y1="20.0" y2="20.0" stroke="#21262d"/>
 <text x="48" y="24.0" fill="#8b949e" text-anchor="end">+0.5%</text>
 <line x1="56" x2="700" y1="183.0" y2="183.0" stroke="#484f58" stroke-dasharray="4 4"/>
+<polygon points="56.0,204.2 75.7,181.8 700.0,150.6 700.0,263.7 75.7,225.4 56.0,204.2" fill="#8b949e" fill-opacity="0.13"/>
+<polyline points="56.0,204.2 75.7,201.6 700.0,204.0" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="716" y="233" width="10" height="10" rx="2" fill="#8b949e" fill-opacity="0.35"/>
+<text x="732" y="242" fill="#8b949e">90% of random traders</text>
 <text x="56" y="370" fill="#8b949e">12 Dec 2026 08:47 UTC</text>
-<text x="700" y="370" fill="#8b949e" text-anchor="end">12 Dec 2026 08:48 UTC</text>
-<polyline points="56.0,193.6 700.0,179.6" fill="none" stroke="#4f8cff" stroke-width="2"/>
-<circle cx="700.0" cy="179.6" r="3.5" fill="#4f8cff"/>
+<text x="700" y="370" fill="#8b949e" text-anchor="end">12 Dec 2026 09:28 UTC</text>
+<polyline points="56.0,204.2 75.7,215.9 700.0,117.3" fill="none" stroke="#4f8cff" stroke-width="2"/>
+<circle cx="700.0" cy="117.3" r="3.5" fill="#4f8cff"/>
 <rect x="716" y="25" width="10" height="10" rx="2" fill="#4f8cff"/>
-<text x="732" y="34" fill="#c9d1d9">24h mean reversion +0.0%</text>
-<polyline points="56.0,183.0 700.0,183.0" fill="none" stroke="#27d796" stroke-width="2"/>
-<circle cx="700.0" cy="183.0" r="3.5" fill="#27d796"/>
+<text x="732" y="34" fill="#c9d1d9">Buy and hold BTC +0.2%</text>
+<polyline points="56.0,204.2 75.7,215.9 700.0,117.3" fill="none" stroke="#27d796" stroke-width="2"/>
+<circle cx="700.0" cy="117.3" r="3.5" fill="#27d796"/>
 <rect x="716" y="45" width="10" height="10" rx="2" fill="#27d796"/>
-<text x="732" y="54" fill="#c9d1d9">Do nothing +0.0%</text>
-<polyline points="56.0,183.0 700.0,183.0" fill="none" stroke="#ff5d6c" stroke-width="2"/>
-<circle cx="700.0" cy="183.0" r="3.5" fill="#ff5d6c"/>
+<text x="732" y="54" fill="#c9d1d9">BTC trend +0.2%</text>
+<polyline points="56.0,204.2 75.7,220.9 700.0,171.8" fill="none" stroke="#ff5d6c" stroke-width="2"/>
+<circle cx="700.0" cy="171.8" r="3.5" fill="#ff5d6c"/>
 <rect x="716" y="65" width="10" height="10" rx="2" fill="#ff5d6c"/>
-<text x="732" y="74" fill="#c9d1d9">Buy the dip +0.0%</text>
-<polyline points="56.0,204.2 700.0,190.8" fill="none" stroke="#f5a524" stroke-width="2"/>
-<circle cx="700.0" cy="190.8" r="3.5" fill="#f5a524"/>
+<text x="732" y="74" fill="#c9d1d9">7 day momentum +0.0%</text>
+<polyline points="56.0,183.0 75.7,183.0 700.0,183.0" fill="none" stroke="#f5a524" stroke-width="2"/>
+<circle cx="700.0" cy="183.0" r="3.5" fill="#f5a524"/>
 <rect x="716" y="85" width="10" height="10" rx="2" fill="#f5a524"/>
-<text x="732" y="94" fill="#c9d1d9">Coin flip monkey -0.0%</text>
-<polyline points="56.0,204.2 700.0,206.3" fill="none" stroke="#a78bfa" stroke-width="2"/>
-<circle cx="700.0" cy="206.3" r="3.5" fill="#a78bfa"/>
+<text x="732" y="94" fill="#c9d1d9">Do nothing +0.0%</text>
+<polyline points="56.0,183.0 75.7,183.0 700.0,183.0" fill="none" stroke="#a78bfa" stroke-width="2"/>
+<circle cx="700.0" cy="183.0" r="3.5" fill="#a78bfa"/>
 <rect x="716" y="105" width="10" height="10" rx="2" fill="#a78bfa"/>
-<text x="732" y="114" fill="#c9d1d9">Funding carry -0.1%</text>
-<polyline points="56.0,204.2 700.0,215.9" fill="none" stroke="#22d3ee" stroke-width="2"/>
-<circle cx="700.0" cy="215.9" r="3.5" fill="#22d3ee"/>
+<text x="732" y="114" fill="#c9d1d9">Buy the dip +0.0%</text>
+<polyline points="56.0,204.2 75.7,225.5 700.0,187.6" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<circle cx="700.0" cy="187.6" r="3.5" fill="#22d3ee"/>
 <rect x="716" y="125" width="10" height="10" rx="2" fill="#22d3ee"/>
-<text x="732" y="134" fill="#c9d1d9">Buy and hold BTC -0.1%</text>
-<polyline points="56.0,204.2 700.0,215.9" fill="none" stroke="#f472b6" stroke-width="2"/>
-<circle cx="700.0" cy="215.9" r="3.5" fill="#f472b6"/>
+<text x="732" y="134" fill="#c9d1d9">Equal weight basket -0.0%</text>
+<polyline points="56.0,204.2 75.7,206.3 700.0,189.7" fill="none" stroke="#f472b6" stroke-width="2"/>
+<circle cx="700.0" cy="189.7" r="3.5" fill="#f472b6"/>
 <rect x="716" y="145" width="10" height="10" rx="2" fill="#f472b6"/>
-<text x="732" y="154" fill="#c9d1d9">BTC trend -0.1%</text>
-<polyline points="56.0,204.2 700.0,220.9" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<circle cx="700.0" cy="220.9" r="3.5" fill="#94a3b8"/>
+<text x="732" y="154" fill="#c9d1d9">Funding carry -0.0%</text>
+<circle cx="700.0" cy="195.7" r="3.5" fill="#94a3b8"/>
 <rect x="716" y="165" width="10" height="10" rx="2" fill="#94a3b8"/>
-<text x="732" y="174" fill="#c9d1d9">7 day momentum -0.1%</text>
-<polyline points="56.0,204.2 700.0,225.5" fill="none" stroke="#84cc16" stroke-width="2"/>
-<circle cx="700.0" cy="225.5" r="3.5" fill="#84cc16"/>
+<text x="732" y="174" fill="#c9d1d9">Darwin -0.0%</text>
+<polyline points="56.0,204.2 75.7,190.8 700.0,199.0" fill="none" stroke="#84cc16" stroke-width="2"/>
+<circle cx="700.0" cy="199.0" r="3.5" fill="#84cc16"/>
 <rect x="716" y="185" width="10" height="10" rx="2" fill="#84cc16"/>
-<text x="732" y="194" fill="#c9d1d9">Equal weight basket -0.1%</text>
+<text x="732" y="194" fill="#c9d1d9">Coin flip monkey -0.1%</text>
+<polyline points="56.0,193.6 75.7,179.6 700.0,199.0" fill="none" stroke="#fb923c" stroke-width="2"/>
+<circle cx="700.0" cy="199.0" r="3.5" fill="#fb923c"/>
+<rect x="716" y="205" width="10" height="10" rx="2" fill="#fb923c"/>
+<text x="732" y="214" fill="#c9d1d9">24h mean reversion -0.1%</text>
 </svg>

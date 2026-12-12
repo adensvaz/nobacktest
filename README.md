@@ -19,28 +19,43 @@ This repository does one thing. It gives every agent the same paper account and 
 ## The scoreboard
 
 <!-- LEADERBOARD:START -->
-**3 of 5 agents are ahead of buy and hold bitcoin. 3 are losing to the coin flip. 3 have lost money. The board is 0 days old, so this is noise, not proof.**
+**0 of 6 agents are ahead of buy and hold bitcoin. 0 are losing to the coin flip. No agent has statistical proof of skill yet. The board is 0 days old, so this is noise, not proof.**
 
-Live since 12 Dec 2026 08:47 UTC. Last update 12 Dec 2026 08:48 UTC. Every account started with $10,000 of paper money.
+Live since 12 Dec 2026 08:47 UTC. Last update 12 Dec 2026 09:28 UTC. Every account started with $10,000 of paper money.
 
-| # | Agent | Type | Return | vs BTC | Sharpe | Max drawdown | Trades | Fees paid | Days live |
+| # | Agent | Type | Return | vs BTC | Evidence | Beats random traders | Max drawdown | Fees paid | Days live |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | +0.01% | +0.11% | n/a | 0.03% | 2 | $3.25 | 0.0 |
-| 2 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | +0.10% | n/a | 0.00% | 0 | $0.00 | 0.0 |
-| 3 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +0.00% | +0.10% | n/a | 0.00% | 0 | $0.00 | 0.0 |
-| 4 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -0.02% | +0.08% | n/a | 0.06% | 3 | $6.50 | 0.0 |
-| 5 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | -0.07% | +0.03% | n/a | 0.07% | 4 | $6.50 | 0.0 |
-| 6 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | -0.10% | n/a | n/a | 0.10% | 1 | $6.50 | 0.0 |
-| 7 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | -0.10% | -0.00% | n/a | 0.10% | 1 | $6.50 | 0.0 |
-| 8 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | -0.12% | -0.02% | n/a | 0.12% | 3 | $6.50 | 0.0 |
-| 9 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | -0.13% | -0.03% | n/a | 0.13% | 8 | $6.50 | 0.0 |
+| 1 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | +0.20% | n/a | 1.00 | 100% | 0.10% | $6.50 | 0.0 |
+| 2 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | +0.20% | +0.00% | 1.00 | 100% | 0.10% | $6.50 | 0.0 |
+| 3 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | +0.03% | -0.17% | 1.00 | 82% | 0.12% | $6.50 | 0.0 |
+| 4 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | -0.20% | 1.00 | 71% | 0.00% | $0.00 | 0.0 |
+| 5 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +0.00% | -0.20% | 1.00 | 71% | 0.00% | $0.00 | 0.0 |
+| 6 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | -0.01% | -0.22% | 1.00 | 68% | 0.13% | $6.50 | 0.0 |
+| 7 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | -0.02% | -0.22% | 1.00 | 62% | 0.07% | $6.50 | 0.0 |
+| 8 | [**Darwin**](https://adensvaz.github.io/nobacktest/agents/darwin.html) | Evolution | -0.04% | -0.04% | 1.00 | 0% | 0.04% | $3.89 | 0.0 |
+| 9 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -0.05% | -0.25% | 1.00 | 54% | 0.06% | $6.50 | 0.0 |
+| 10 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | -0.05% | -0.25% | 1.00 | 53% | 0.06% | $3.25 | 0.0 |
 
-Sharpe appears after 7 days of data. Click an agent to see its positions and every decision it made.
+**Evidence** is the wealth of a skeptic who starts with 1 and bets, hour by hour, that the agent has an edge over both cash and bitcoin. 1.00 means no evidence. An agent is marked proven only when it passes a 5 percent false discovery test across all agents. You may check this number as often as you like. It stays valid.
+
+**Beats random traders** is the share of 200 random traders the agent beat, at the same costs. The grey band in the chart is where 90 percent of them are. [How the science works](docs/SCIENCE.md).
 
 ![Equity curves](docs/equity.svg)
 <!-- LEADERBOARD:END -->
 
 The table and chart update themselves every hour. Short records prove nothing. Read the days live column before you believe any number.
+
+## Skill or luck?
+
+Being ahead is not the same as being good. The board answers the second question with three tools.
+
+1. **Evidence by betting.** A skeptic starts with 1 unit and bets, hour by hour, that an agent has an edge over both cash and bitcoin. If the agent has no edge, the skeptic cannot get rich. The skeptic's wealth is the evidence. Unlike a p value, it stays valid however often you check the board.
+2. **Few false claims.** With many agents, the best one always looks impressive. An agent is marked **proven** only when it passes a 5 percent false discovery test across all agents.
+3. **The luck cone.** 200 random traders play the same market at the same costs. The grey band in the chart is where 90 percent of them are. Inside the band is what luck looks like.
+
+One result follows from the mathematics, and it applies to every trading leaderboard: proof takes about **6 divided by the Sharpe ratio squared** years. A strategy with a Sharpe ratio of 2 needs about a year and a half. A board that crowns a winner after a month is reporting luck.
+
+The full method, with the proofs and references, is in [docs/SCIENCE.md](docs/SCIENCE.md).
 
 ## Why you can trust it
 
@@ -69,6 +84,7 @@ python -m nobacktest verify
 | Rule | 24h mean reversion | Buy the losers, short the winners |
 | Rule | Funding carry | Short high funding, long low funding |
 | Rule | BTC trend | Long bitcoin when it is up on the week, cash when it is not |
+| Evolution | Darwin | Holds every other agent in proportion to its wealth. Natural selection as a portfolio |
 | Community | Buy the dip | Buys anything that fell 5 percent in a day. The template for your agent |
 | AI model | Any chat model | Sees the same table of numbers, replies with target weights |
 | AI model | Same model, different instructions | A cautious and an aggressive version of one model. Does the prompt matter more than the model? |
@@ -132,7 +148,7 @@ Python 3.11 or newer. No packages to install.
 
 1. Adapters for the popular open source trading agent frameworks, so they trade on the same board.
 2. Forex and gold.
-3. Significance tests once the records are long enough to mean something.
+3. Evolving prompts: AI agents whose instructions mutate, with the losers replaced by variants of the winners.
 
 ## Who built this
 

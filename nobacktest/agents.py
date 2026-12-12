@@ -78,6 +78,28 @@ def funding_carry(obs, state, cfg) -> Decision:
     return weights, "Short the coins with the highest funding, long the lowest."
 
 
+def darwin(obs, state, cfg) -> Decision:
+    """Hold every agent on the board in proportion to its wealth.
+
+    This is the discrete replicator equation from evolutionary biology: an agent's
+    share of the population grows exactly as fast as its wealth grows relative to
+    the average. The same update is Bayesian model averaging, and Cover's universal
+    portfolio over a finite set of experts.
+    """
+    field = state.get("field") or {}
+    total = sum(max(f["equity"], 0.0) for f in field.values())
+    if total <= 0:
+        return {}, "No population to follow yet."
+    mix: dict[str, float] = {}
+    for member in field.values():
+        share = max(member["equity"], 0.0) / total
+        for coin, w in member["weights"].items():
+            mix[coin] = mix.get(coin, 0.0) + share * w
+    top = sorted(field, key=lambda a: -field[a]["equity"])[:3]
+    shares = ", ".join(f"{a} {field[a]['equity'] / total * 100:.1f}%" for a in top)
+    return mix, f"Holds all {len(field)} agents by wealth. Largest shares: {shares}."
+
+
 # ---------- large language model agents ----------
 
 SYSTEM = (
@@ -225,6 +247,7 @@ REGISTRY = {
     "basket": basket,
     "btc_trend": btc_trend,
     "coin_flip": coin_flip,
+    "darwin": darwin,
     "momentum": momentum,
     "mean_reversion": mean_reversion,
     "funding_carry": funding_carry,

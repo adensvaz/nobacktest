@@ -75,7 +75,10 @@ def tick(root: Path, now: float | None = None, observe=market.observe, keys: dic
         state["rules"] = asdict(rules)
     ledger.append(root / TICKS, tick_row)
 
-    for spec in cfg["agent"]:
+    # Agents that follow the field (kind "darwin") decide last, after everyone else has moved.
+    ordered = [s for s in cfg["agent"] if s["kind"] != "darwin"] + [s for s in cfg["agent"] if s["kind"] == "darwin"]
+    field: dict[str, dict] = {}
+    for spec in ordered:
         agent_id, kind = spec["id"], spec["kind"]
         if kind == "llm" and not llm_available(spec, keys):
             continue  # waits until its key is configured, then starts fresh
@@ -96,6 +99,8 @@ def tick(root: Path, now: float | None = None, observe=market.observe, keys: dic
                 "start_equity": rules.start_equity,
                 "weights": {c: round(w, 3) for c, w in acct.weights(prices).items()},
             }
+            if kind == "darwin":
+                view["field"] = field
             weights, reason, error, fills, usage = None, "", None, [], None
             try:
                 agent_cfg = dict(spec)
@@ -136,6 +141,8 @@ def tick(root: Path, now: float | None = None, observe=market.observe, keys: dic
             root / EQUITY, {"ts": iso(ts), "agent": agent_id, "equity": round(acct.equity, 2)}
         )
         state["accounts"][agent_id] = acct.to_dict()
+        if kind != "darwin":
+            field[agent_id] = {"equity": acct.equity, "weights": acct.weights(prices)}
         summary["agents"] += 1
 
     save_state(root, state)

@@ -8,14 +8,14 @@ import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import ledger
+from . import ledger, science
 from .account import Rules
-from .engine import DECISIONS, EQUITY, load_config, load_state, parse_iso
+from .engine import DECISIONS, EQUITY, TICKS, load_config, load_state, parse_iso
 
 START, END = "<!-- LEADERBOARD:START -->", "<!-- LEADERBOARD:END -->"
 COLORS = ["#4f8cff", "#27d796", "#ff5d6c", "#f5a524", "#a78bfa", "#22d3ee",
           "#f472b6", "#94a3b8", "#84cc16", "#fb923c", "#e879f9", "#facc15"]
-GROUPS = {"llm": "AI model", "rule": "Rule", "benchmark": "Benchmark", "community": "Community"}
+GROUPS = {"llm": "AI model", "rule": "Rule", "benchmark": "Benchmark", "community": "Community", "meta": "Evolution"}
 BTC_ID, MONKEY_ID = "hodl-btc", "coin-flip"
 MIN_DAYS_FOR_SHARPE = 7.0
 
@@ -67,6 +67,11 @@ def build(root: Path) -> dict:
         log.setdefault(row["agent"], []).append(row)
 
     btc = series.get(BTC_ID, [])
+    ticks = ledger.read(root / TICKS)
+    starts = {datetime.fromtimestamp(pts[0][0], tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+              for pts in series.values()}
+    crowd = science.luck_cone(ticks, parse_iso, starts) if ticks else {"cone": [], "snapshots": {}, "final": [], "start_equity": rules.start_equity}
+    first_tick_ts = parse_iso(ticks[0]["ts"]) if ticks else None
     rows = []
     for spec in cfg["agent"]:
         agent_id = spec["id"]
@@ -88,6 +93,10 @@ def build(root: Path) -> dict:
             cost = (usage["tokens_in"] * float(spec["usd_per_mtok_in"])
                     + usage["tokens_out"] * float(spec.get("usd_per_mtok_out", 0))) / 1e6
         prices = acct.get("last_prices", {})
+        evidence = science.agent_evidence(pts, btc)
+        start_key = datetime.fromtimestamp(pts[0][0], tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        base = None if pts[0][0] == first_tick_ts else crowd["snapshots"].get(start_key)
+        luck = science.luck_percentile(ret, base, crowd["final"], crowd["start_equity"])
         rows.append(
             {
                 "id": agent_id,
@@ -99,6 +108,13 @@ def build(root: Path) -> dict:
                 "return_pct": round(ret * 100, 2),
                 "vs_btc_pct": None if vs_btc is None else round(vs_btc * 100, 2),
                 "sharpe": _sharpe(pts),
+                "evidence": round(evidence["e"], 4),
+                "evidence_vs_cash": round(evidence["e_vs_cash"], 4),
+                "evidence_vs_btc": round(evidence["e_vs_btc"], 4),
+                "evidence_clipped": evidence["clipped"],
+                "luck_pct": None if luck is None else round(luck * 100, 1),
+                "proven": False,
+                "days_to_proof": None,
                 "max_drawdown_pct": round(acct["max_drawdown"] * 100, 2),
                 "trades": acct["trades"],
                 "fees": round(acct["fees"], 2),
@@ -117,8 +133,19 @@ def build(root: Path) -> dict:
             }
         )
     rows.sort(key=lambda r: r["return_pct"], reverse=True)
+    family = {r["id"]: r["evidence"] for r in rows if r["group"] != "benchmark"}
+    proven = science.e_bh(family) if family else set()
+    threshold = len(family) / science.ALPHA if family else None
+    for r in rows:
+        r["proven"] = r["id"] in proven
+        if threshold and r["group"] != "benchmark":
+            eta = science.days_to_proof(r["evidence"], r["days_live"], threshold)
+            r["days_to_proof"] = None if eta is None else round(eta)
     all_ts = [p[0] for r in rows for p in r["points"]]
     return {
+        "cone": crowd["cone"],
+        "monkeys": len(crowd["final"]),
+        "proof_threshold": threshold,
         "start_equity": rules.start_equity,
         "universe": cfg["universe"],
         "first_tick": min(all_ts) if all_ts else None,
@@ -141,8 +168,9 @@ def headline(data: dict) -> str:
     if MONKEY_ID in by_id:
         n = sum(1 for r in players if r["return_pct"] < by_id[MONKEY_ID]["return_pct"])
         parts.append(f"{n} are losing to the coin flip")
-    n = sum(1 for r in players if r["return_pct"] < 0)
-    parts.append(f"{n} have lost money")
+    proven = sum(1 for r in players if r["proven"])
+    parts.append("no agent has statistical proof of skill yet" if proven == 0
+                 else f"{proven} {'agent has' if proven == 1 else 'agents have'} statistical proof of skill")
     days = max((r["days_live"] for r in rows), default=0)
     note = "" if days >= 30 else f" The board is {days:g} days old, so this is noise, not proof."
     return ". ".join(p[0].upper() + p[1:] for p in parts) + "." + note
@@ -150,6 +178,16 @@ def headline(data: dict) -> str:
 
 def _signed(v, suffix="%"):
     return "n/a" if v is None else f"{v:+.2f}{suffix}"
+
+
+def _evidence(r: dict) -> str:
+    e = r["evidence"]
+    text = f"{e:.2f}" if e < 100 else f"{e:,.0f}"
+    return f"{text} proven" if r["proven"] else text
+
+
+def _luck(r: dict) -> str:
+    return "n/a" if r["luck_pct"] is None else f"{r['luck_pct']:.0f}%"
 
 
 def markdown_table(data: dict) -> str:
@@ -161,29 +199,35 @@ def markdown_table(data: dict) -> str:
         f"Live since {_fmt_day(data['first_tick'])}. Last update {_fmt_day(data['last_tick'])}. "
         f"Every account started with ${data['start_equity']:,.0f} of paper money.",
         "",
-        "| # | Agent | Type | Return | vs BTC | Sharpe | Max drawdown | Trades | Fees paid | Days live |",
+        "| # | Agent | Type | Return | vs BTC | Evidence | Beats random traders | Max drawdown | Fees paid | Days live |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for i, r in enumerate(data["rows"], start=1):
-        sharpe = "n/a" if r["sharpe"] is None else f"{r['sharpe']:.2f}"
         out.append(
             f"| {i} | [**{r['label']}**](https://adensvaz.github.io/nobacktest/agents/{r['id']}.html) | "
             f"{GROUPS.get(r['group'], r['group'])} | {r['return_pct']:+.2f}% | {_signed(r['vs_btc_pct'])} | "
-            f"{sharpe} | {r['max_drawdown_pct']:.2f}% | {r['trades']} | ${r['fees']:,.2f} | {r['days_live']} |"
+            f"{_evidence(r)} | {_luck(r)} | {r['max_drawdown_pct']:.2f}% | ${r['fees']:,.2f} | {r['days_live']} |"
         )
     out += [
         "",
-        f"Sharpe appears after {MIN_DAYS_FOR_SHARPE:g} days of data. Click an agent to see its positions and every decision it made.",
+        "**Evidence** is the wealth of a skeptic who starts with 1 and bets, hour by hour, that the agent has an edge "
+        "over both cash and bitcoin. 1.00 means no evidence. An agent is marked proven only when it passes a "
+        "5 percent false discovery test across all agents. You may check this number as often as you like. It stays valid.",
+        "",
+        f"**Beats random traders** is the share of {data['monkeys']} random traders the agent beat, at the same costs. "
+        "The grey band in the chart is where 90 percent of them are. [How the science works](docs/SCIENCE.md).",
         "",
         "![Equity curves](docs/equity.svg)",
     ]
     return "\n".join(out)
 
 
-def svg_chart(rows: list, base: float, width: int = 920, height: int = 380, legend: bool = True) -> str:
+def svg_chart(rows: list, base: float, width: int = 920, height: int = 380, legend: bool = True, cone=None) -> str:
     pad_l, pad_r, pad_t, pad_b = 56, (220 if legend else 20), 20, 34
     plot_w, plot_h = width - pad_l - pad_r, height - pad_t - pad_b
+    cone = cone or []
     pts_all = [(t, (e / base - 1) * 100) for r in rows for t, e in r["points"]]
+    pts_all += [(t, (v / base - 1) * 100) for t, lo5, _, hi95 in cone for v in (lo5, hi95)]
     t0 = min((p[0] for p in pts_all), default=0)
     t1 = max((p[0] for p in pts_all), default=1)
     lo = min([p[1] for p in pts_all] + [-0.5])
@@ -207,6 +251,17 @@ def svg_chart(rows: list, base: float, width: int = 920, height: int = 380, lege
         parts.append(f'<line x1="{pad_l}" x2="{pad_l + plot_w}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#21262d"/>')
         parts.append(f'<text x="{pad_l - 8}" y="{y(v) + 4:.1f}" fill="#8b949e" text-anchor="end">{v:+.1f}%</text>')
     parts.append(f'<line x1="{pad_l}" x2="{pad_l + plot_w}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="#484f58" stroke-dasharray="4 4"/>')
+    if len(cone) > 1:
+        upper = [(x(t), y((hi95 / base - 1) * 100)) for t, _, _, hi95 in cone]
+        lower = [(x(t), y((lo5 / base - 1) * 100)) for t, lo5, _, _ in reversed(cone)]
+        band = " ".join(f"{a:.1f},{b:.1f}" for a, b in upper + lower)
+        parts.append(f'<polygon points="{band}" fill="#8b949e" fill-opacity="0.13"/>')
+        mid = " ".join(f"{x(t):.1f},{y((m / base - 1) * 100):.1f}" for t, _, m, _ in cone)
+        parts.append(f'<polyline points="{mid}" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="2 4"/>')
+        if legend:
+            ly = pad_t + 14 + len(rows) * 20 + 8
+            parts.append(f'<rect x="{pad_l + plot_w + 16}" y="{ly - 9}" width="10" height="10" rx="2" fill="#8b949e" fill-opacity="0.35"/>')
+            parts.append(f'<text x="{pad_l + plot_w + 32}" y="{ly}" fill="#8b949e">90% of random traders</text>')
     parts.append(f'<text x="{pad_l}" y="{height - 10}" fill="#8b949e">{_fmt_day(t0)}</text>')
     parts.append(f'<text x="{pad_l + plot_w}" y="{height - 10}" fill="#8b949e" text-anchor="end">{_fmt_day(t1)}</text>')
     for i, r in enumerate(rows):
@@ -266,14 +321,14 @@ def _cls(v) -> str:
 def index_page(data: dict, chart: str, repo: str) -> str:
     body = []
     for i, r in enumerate(data["rows"], start=1):
-        sharpe = "n/a" if r["sharpe"] is None else f"{r['sharpe']:.2f}"
         body.append(
             f"<tr><td>{i}</td><td><a href='agents/{r['id']}.html'><b>{html.escape(r['label'])}</b></a>"
             f"<div class='why'>{html.escape(r['last_reason'])}</div></td>"
             f"<td>{GROUPS.get(r['group'], r['group'])}</td>"
             f"<td class='{_cls(r['return_pct'])}'>{r['return_pct']:+.2f}%</td>"
-            f"<td class='{_cls(r['vs_btc_pct'])}'>{_signed(r['vs_btc_pct'])}</td><td>{sharpe}</td>"
-            f"<td>{r['max_drawdown_pct']:.2f}%</td><td>{r['trades']}</td>"
+            f"<td class='{_cls(r['vs_btc_pct'])}'>{_signed(r['vs_btc_pct'])}</td>"
+            f"<td>{_evidence(r)}</td><td>{_luck(r)}</td>"
+            f"<td>{r['max_drawdown_pct']:.2f}%</td>"
             f"<td>${r['fees']:,.2f}</td><td>{r['days_live']}</td></tr>"
         )
     return _page(
@@ -283,11 +338,23 @@ def index_page(data: dict, chart: str, repo: str) -> str:
 <p class="sub">Live results. No backtests. Live since {_fmt_day(data['first_tick'])}. Last update {_fmt_day(data['last_tick'])}.</p>
 <p class="lead">{html.escape(headline(data))}</p>
 {chart}
-<table><thead><tr><th>#</th><th>Agent</th><th>Type</th><th>Return</th><th>vs BTC</th><th>Sharpe</th><th>Max drawdown</th><th>Trades</th><th>Fees paid</th><th>Days live</th></tr></thead>
+<table><thead><tr><th>#</th><th>Agent</th><th>Type</th><th>Return</th><th>vs BTC</th><th>Evidence</th><th>Beats random traders</th><th>Max drawdown</th><th>Fees paid</th><th>Days live</th></tr></thead>
 <tbody>{''.join(body)}</tbody></table>
+<div class="box"><b>Skill or luck?</b> <b>Evidence</b> is the wealth of a skeptic who starts with 1 and bets, hour by hour, that the agent has an edge over both cash and bitcoin. If the agent has no edge, the skeptic cannot get rich. 1.00 means no evidence. An agent is marked proven only when it passes a 5 percent false discovery test across all agents. Unlike a p value, this number stays valid however often you look. <b>Beats random traders</b> is the share of {data['monkeys']} random traders the agent beat at the same costs. The grey band is where 90 percent of them are. <a href="https://github.com/{repo}/blob/main/docs/SCIENCE.md">How the science works</a>.</div>
 <div class="box"><b>How to check this yourself.</b> Every tick stores the raw prices, every decision and every balance in a hash chained ledger, committed to git before the next price arrives. Clone the repository and run <code>python -m nobacktest verify</code>. It replays the whole board from the raw prices and checks every number.</div>
 <p>Paper money only. Nothing here is financial advice. <a href="https://github.com/{repo}">Source, full ledger and how to add your agent</a>. <a href="https://github.com/{repo}/tree/main/docs/weekly">Weekly reports</a>.</p>""",
     )
+
+
+def _proof_line(r: dict) -> str:
+    if r["proven"]:
+        return "This agent has passed the 5 percent false discovery test. The evidence of skill is statistically sound."
+    if r["group"] == "benchmark":
+        return "This is a benchmark. It is here to be beaten, not to be proven."
+    if r["days_to_proof"]:
+        return (f"Not proven. At its current pace it would need about {r['days_to_proof']:,} more days. "
+                "That is a pace, not a promise: edges fade and luck reverses.")
+    return "Not proven. There is no evidence of an edge so far."
 
 
 def agent_page(r: dict, data: dict, repo: str) -> str:
@@ -306,6 +373,9 @@ def agent_page(r: dict, data: dict, repo: str) -> str:
         log += f"<tr><td>{d['ts'].replace('T', ' ').replace('Z', '')}</td><td>{what}</td><td class='why'>{html.escape(d.get('reason') or '')}</td></tr>"
     cards = [
         (f"{r['return_pct']:+.2f}%", "Return"), (_signed(r["vs_btc_pct"]), "vs buy and hold BTC"),
+        (_evidence(r), "Evidence of skill (1 is none)"), (_luck(r), "Random traders beaten"),
+        (f"{r['evidence_vs_cash']:.2f}", "Evidence vs cash"), (f"{r['evidence_vs_btc']:.2f}", "Evidence vs bitcoin"),
+        ("n/a" if r["sharpe"] is None else f"{r['sharpe']:.2f}", "Sharpe"),
         (f"{r['max_drawdown_pct']:.2f}%", "Max drawdown"), (str(r["trades"]), "Trades"),
         (f"${r['fees']:,.2f}", "Fees paid"), (("-" if r["funding"] < 0 else "") + f"${abs(r['funding']):,.2f}", "Net funding received"),
         (f"{r['days_live']}", "Days live"),
@@ -326,6 +396,7 @@ def agent_page(r: dict, data: dict, repo: str) -> str:
 <h1>{html.escape(r['label'])}</h1><p class="sub">{meta}</p>
 <div class="cards">{''.join(f"<div class='card'><b>{v}</b><span>{k}</span></div>" for v, k in cards)}</div>
 {chart}
+<p class="sub">{_proof_line(r)}</p>
 <h2>Open positions</h2><table><tbody>{pos}</tbody></table>
 <h2>Latest decisions</h2>
 <table><thead><tr><th>Time (UTC)</th><th>Target weights</th><th>Why</th></tr></thead><tbody>{log}</tbody></table>
@@ -388,12 +459,12 @@ def write(root: Path, repo: str = "adensvaz/nobacktest") -> dict:
     data = build(root)
     docs = root / "docs"
     (docs / "agents").mkdir(parents=True, exist_ok=True)
-    chart = svg_chart(data["rows"], data["start_equity"])
+    chart = svg_chart(data["rows"], data["start_equity"], cone=data["cone"])
     (docs / "equity.svg").write_text(chart + "\n")
     (docs / "index.html").write_text(index_page(data, chart, repo))
     for r in data["rows"]:
         (docs / "agents" / f"{r['id']}.html").write_text(agent_page(r, data, repo))
-    public = {**data, "headline": headline(data),
+    public = {**{k: v for k, v in data.items() if k != "cone"}, "headline": headline(data),
               "rows": [{k: v for k, v in r.items() if k not in ("points", "decisions")} for r in data["rows"]]}
     (docs / "data.json").write_text(json.dumps(public, indent=1) + "\n")
     if data["rows"]:

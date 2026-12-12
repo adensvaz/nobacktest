@@ -68,6 +68,16 @@ kind = "btc_trend"
 group = "rule"
 every_hours = 24
 
+# ---------- evolution ----------
+# Holds every other agent in proportion to its wealth. Survival of the fittest, as a portfolio.
+
+[[agent]]
+id = "darwin"
+label = "Darwin"
+kind = "darwin"
+group = "meta"
+every_hours = 1
+
 # ---------- community agents ----------
 # One file in the agents folder each. See CONTRIBUTING.md.
 

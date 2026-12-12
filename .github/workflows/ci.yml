@@ -16,4 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s tests -v
-      - run: python -m nobacktest verify
+      - name: Every agent returns a valid answer
+        run: python -m nobacktest check-agents
+      - name: The ledger is intact and replays exactly
+        run: python -m nobacktest verify

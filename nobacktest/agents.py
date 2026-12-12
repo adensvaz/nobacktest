@@ -1,17 +1,19 @@
 """Agents. Each one sees the same observation and returns target weights.
 
 A weight is a fraction of account equity. 0.5 means long half the account,
--0.5 means short half the account. Add your own agent by writing one function
-and registering it in agents.toml.
+-0.5 means short half the account. Add your own agent as one file in the agents folder.
+See CONTRIBUTING.md.
 """
 
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
 import random
 import re
+import time
 import urllib.request
 
 Decision = tuple[dict[str, float], str]
@@ -29,6 +31,17 @@ def hodl_btc(obs, state, cfg) -> Decision:
 
 def cash(obs, state, cfg) -> Decision:
     return {}, "Benchmark. Do nothing."
+
+
+def basket(obs, state, cfg) -> Decision:
+    coins = sorted(obs)
+    return {c: 1.0 / len(coins) for c in coins}, "Benchmark. Hold every coin in equal parts."
+
+
+def btc_trend(obs, state, cfg) -> Decision:
+    if _num(obs.get("BTC", {}).get("ret_7d")) > 0:
+        return {"BTC": 1.0}, "Bitcoin is up over 7 days. Long."
+    return {}, "Bitcoin is down over 7 days. Cash."
 
 
 def coin_flip(obs, state, cfg) -> Decision:
@@ -131,43 +144,86 @@ PROVIDERS = {
     "openai": ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY"),
     "anthropic": ("https://api.anthropic.com/v1/messages", "ANTHROPIC_API_KEY"),
 }
+KEY_ENVS = {env for _, env in PROVIDERS.values()}
 
 
-def llm_available(cfg: dict) -> bool:
+def _key_name(cfg: dict) -> str:
+    return cfg.get("key_env") or PROVIDERS.get(cfg.get("provider", "openrouter"), ("", ""))[1]
+
+
+def llm_available(cfg: dict, keys: dict | None = None) -> bool:
+    name = _key_name(cfg)
+    return bool(name and ((keys or {}).get(name) or os.environ.get(name)))
+
+
+def llm(obs, state, cfg):
     provider = cfg.get("provider", "openrouter")
-    key_env = cfg.get("key_env") or PROVIDERS.get(provider, ("", ""))[1]
-    return bool(key_env and os.environ.get(key_env))
-
-
-def llm(obs, state, cfg) -> Decision:
-    provider = cfg.get("provider", "openrouter")
-    url, default_env = PROVIDERS.get(provider, (None, None))
-    url = cfg.get("base_url") or url
-    key = os.environ[cfg.get("key_env") or default_env]
+    url = cfg.get("base_url") or PROVIDERS[provider][0]
+    name = _key_name(cfg)
+    key = (cfg.get("_keys") or {}).get(name) or os.environ[name]
+    system = SYSTEM
+    if cfg.get("persona"):
+        system += " Your trading style: " + str(cfg["persona"])
     prompt = build_prompt(obs, state)
-    if provider == "anthropic":
-        data = _http_json(
-            url,
-            {"x-api-key": key, "anthropic-version": "2023-06-01"},
-            {"model": cfg["model"], "max_tokens": 400, "system": SYSTEM,
-             "messages": [{"role": "user", "content": prompt}]},
-        )
-        text = "".join(b.get("text", "") for b in data.get("content", []))
-    else:
-        data = _http_json(
-            url,
-            {"Authorization": f"Bearer {key}"},
-            {"model": cfg["model"], "max_tokens": 400,
-             "messages": [{"role": "system", "content": SYSTEM},
-                          {"role": "user", "content": prompt}]},
-        )
-        text = data["choices"][0]["message"]["content"]
-    return parse_reply(text)
+    last = None
+    for attempt in range(2):  # one retry on a network or server error
+        try:
+            if provider == "anthropic":
+                data = _http_json(
+                    url,
+                    {"x-api-key": key, "anthropic-version": "2023-06-01"},
+                    {"model": cfg["model"], "max_tokens": 400, "system": system,
+                     "messages": [{"role": "user", "content": prompt}]},
+                )
+                text = "".join(b.get("text", "") for b in data.get("content", []))
+                used = data.get("usage", {})
+                usage = {"tokens_in": used.get("input_tokens", 0), "tokens_out": used.get("output_tokens", 0)}
+            else:
+                data = _http_json(
+                    url,
+                    {"Authorization": f"Bearer {key}"},
+                    {"model": cfg["model"], "max_tokens": 400,
+                     "messages": [{"role": "system", "content": system},
+                                  {"role": "user", "content": prompt}]},
+                )
+                text = data["choices"][0]["message"]["content"]
+                used = data.get("usage", {})
+                usage = {"tokens_in": used.get("prompt_tokens", 0), "tokens_out": used.get("completion_tokens", 0)}
+            weights, reason = parse_reply(text)
+            return weights, reason, usage
+        except ValueError:
+            raise  # the model answered, but not in the agreed format
+        except Exception as exc:
+            last = exc
+            time.sleep(2)
+    raise RuntimeError(f"model call failed twice: {last}")
+
+
+def load_file_agent(path):
+    """Load a community agent: one Python file with a decide(obs, state, cfg) function."""
+    spec = importlib.util.spec_from_file_location(f"agent_{path.stem}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if not callable(getattr(module, "decide", None)):
+        raise ValueError(f"{path.name} has no decide(obs, state, cfg) function")
+    return module.decide
+
+
+def resolve(spec: dict, root):
+    """Find the function behind an agent entry in agents.toml."""
+    if spec["kind"] == "file":
+        path = (root / spec["file"]).resolve()
+        if root.resolve() / "agents" not in path.parents:
+            raise ValueError("agent files must live in the agents folder")
+        return load_file_agent(path)
+    return REGISTRY[spec["kind"]]
 
 
 REGISTRY = {
     "hodl_btc": hodl_btc,
     "cash": cash,
+    "basket": basket,
+    "btc_trend": btc_trend,
     "coin_flip": coin_flip,
     "momentum": momentum,
     "mean_reversion": mean_reversion,

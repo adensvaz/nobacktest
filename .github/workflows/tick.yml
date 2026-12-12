@@ -27,8 +27,13 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python -m nobacktest tick --repo "${{ github.repository }}"
-      - name: Check the ledger chain
+      - name: Check the ledger chain and replay the board
         run: python -m nobacktest verify
+      - name: Make the share image
+        continue-on-error: true
+        run: |
+          pip install --quiet cairosvg
+          python -c "import cairosvg; cairosvg.svg2png(url='docs/equity.svg', write_to='docs/card.png', output_width=1200)"
       - name: Commit the ledger
         run: |
           git config user.name "github-actions[bot]"

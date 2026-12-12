@@ -26,6 +26,13 @@ group = "benchmark"
 every_hours = 24
 
 [[agent]]
+id = "basket"
+label = "Equal weight basket"
+kind = "basket"
+group = "benchmark"
+every_hours = 168
+
+[[agent]]
 id = "coin-flip"
 label = "Coin flip monkey"
 kind = "coin_flip"
@@ -54,6 +61,25 @@ kind = "funding_carry"
 group = "rule"
 every_hours = 4
 
+[[agent]]
+id = "btc-trend"
+label = "BTC trend"
+kind = "btc_trend"
+group = "rule"
+every_hours = 24
+
+# ---------- community agents ----------
+# One file in the agents folder each. See CONTRIBUTING.md.
+
+[[agent]]
+id = "buy-the-dip"
+label = "Buy the dip"
+kind = "file"
+file = "agents/buy_the_dip.py"
+group = "community"
+author = "adensvaz"
+every_hours = 1
+
 # ---------- AI models ----------
 # An AI agent joins the board the first time its key is present.
 # Add the key as a GitHub Actions secret. It never touches the repository.
@@ -75,6 +101,32 @@ group = "llm"
 provider = "anthropic"
 model = "claude-haiku-5-5"
 every_hours = 4
+
+# Same model, different instructions. Does the prompt matter more than the model?
+
+[[agent]]
+id = "claude-sonnet-cautious"
+label = "Claude Sonnet, cautious"
+kind = "llm"
+group = "llm"
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+persona = "Protect capital first. Stay small, prefer cash when unsure, and trade rarely."
+every_hours = 4
+
+[[agent]]
+id = "claude-sonnet-aggressive"
+label = "Claude Sonnet, aggressive"
+kind = "llm"
+group = "llm"
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+persona = "Maximise return. Use the full exposure limit when you have a view, long or short."
+every_hours = 4
+
+# To show what a model costs, add its price per million tokens to its entry:
+# usd_per_mtok_in = 0.0
+# usd_per_mtok_out = 0.0
 
 # More models through OpenRouter or OpenAI. Remove the leading # signs and
 # set the model name to one your key can call.

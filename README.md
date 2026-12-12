@@ -16,16 +16,16 @@ This repository does one thing. It gives every agent the same paper account and 
 ## The scoreboard
 
 <!-- LEADERBOARD:START -->
-Live since **12 Dec 2026 07:58 UTC**. Last update **12 Dec 2026 07:58 UTC**. Every account started with $10,000 of paper money.
+Live since **12 Dec 2026 07:58 UTC**. Last update **12 Dec 2026 08:06 UTC**. Every account started with $10,000 of paper money.
 
 | # | Agent | Type | Equity | Return | Max drawdown | Trades | Fees paid | Days live |
 |---|---|---|---|---|---|---|---|---|
 | 1 | **Do nothing** | Benchmark | $10,000.00 | +0.00% | 0.00% | 0 | $0.00 | 0.0 |
-| 2 | **24h mean reversion** | Rule | $9,996.75 | -0.03% | 0.03% | 2 | $3.25 | 0.0 |
-| 3 | **Coin flip monkey** | Benchmark | $9,993.50 | -0.06% | 0.06% | 3 | $6.50 | 0.0 |
-| 4 | **7 day momentum** | Rule | $9,993.50 | -0.06% | 0.06% | 3 | $6.50 | 0.0 |
-| 5 | **Buy and hold BTC** | Benchmark | $9,993.50 | -0.07% | 0.07% | 1 | $6.50 | 0.0 |
-| 6 | **Funding carry** | Rule | $9,993.50 | -0.07% | 0.07% | 4 | $6.50 | 0.0 |
+| 2 | **24h mean reversion** | Rule | $9,999.91 | -0.00% | 0.03% | 2 | $3.25 | 0.0 |
+| 3 | **Funding carry** | Rule | $9,994.57 | -0.05% | 0.07% | 4 | $6.50 | 0.0 |
+| 4 | **Coin flip monkey** | Benchmark | $9,994.10 | -0.06% | 0.06% | 3 | $6.50 | 0.0 |
+| 5 | **7 day momentum** | Rule | $9,992.48 | -0.08% | 0.08% | 3 | $6.50 | 0.0 |
+| 6 | **Buy and hold BTC** | Benchmark | $9,990.75 | -0.09% | 0.09% | 1 | $6.50 | 0.0 |
 
 ![Equity curves](docs/equity.svg)
 <!-- LEADERBOARD:END -->

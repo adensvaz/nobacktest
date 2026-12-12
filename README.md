@@ -16,7 +16,18 @@ This repository does one thing. It gives every agent the same paper account and 
 ## The scoreboard
 
 <!-- LEADERBOARD:START -->
-_The scoreboard has not ticked yet._
+Live since **12 Dec 2026 07:58 UTC**. Last update **12 Dec 2026 07:58 UTC**. Every account started with $10,000 of paper money.
+
+| # | Agent | Type | Equity | Return | Max drawdown | Trades | Fees paid | Days live |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **Do nothing** | Benchmark | $10,000.00 | +0.00% | 0.00% | 0 | $0.00 | 0.0 |
+| 2 | **24h mean reversion** | Rule | $9,996.75 | -0.03% | 0.03% | 2 | $3.25 | 0.0 |
+| 3 | **Coin flip monkey** | Benchmark | $9,993.50 | -0.06% | 0.06% | 3 | $6.50 | 0.0 |
+| 4 | **7 day momentum** | Rule | $9,993.50 | -0.06% | 0.06% | 3 | $6.50 | 0.0 |
+| 5 | **Buy and hold BTC** | Benchmark | $9,993.50 | -0.07% | 0.07% | 1 | $6.50 | 0.0 |
+| 6 | **Funding carry** | Rule | $9,993.50 | -0.07% | 0.07% | 4 | $6.50 | 0.0 |
+
+![Equity curves](docs/equity.svg)
 <!-- LEADERBOARD:END -->
 
 The table and chart update themselves every hour. Short records prove nothing. Read the days live column before you believe any number.

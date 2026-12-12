@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nobacktest: do AI trading agents make money?</title>
+<meta name="description" content="A live, forward only scoreboard for AI trading agents. Every decision is written down before the market moves. No backtests.">
+<style>
+body{margin:0;background:#0d1117;color:#c9d1d9;font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:34px;margin:0 0 6px;color:#fff} .sub{color:#8b949e;margin:0 0 24px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid #21262d;text-align:left;vertical-align:top}
+th{color:#8b949e;font-weight:600} .up{color:#27d796} .down{color:#ff5d6c}
+.why{color:#8b949e;font-size:12px;max-width:340px} a{color:#4f8cff}
+.box{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:16px 18px;margin:20px 0}
+svg{width:100%;height:auto;border-radius:10px;border:1px solid #21262d}
+</style></head><body><main>
+<h1>Do AI trading agents make money?</h1>
+<p class="sub">Live results. No backtests. Live since 12 Dec 2026 07:58 UTC. Last update 12 Dec 2026 07:58 UTC.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="system-ui,sans-serif" font-size="12">
+<rect width="920" height="380" fill="#0d1117"/>
+<line x1="56" x2="700" y1="346.0" y2="346.0" stroke="#21262d"/>
+<text x="48" y="350.0" fill="#8b949e" text-anchor="end">-0.5%</text>
+<line x1="56" x2="700" y1="264.5" y2="264.5" stroke="#21262d"/>
+<text x="48" y="268.5" fill="#8b949e" text-anchor="end">-0.2%</text>
+<line x1="56" x2="700" y1="183.0" y2="183.0" stroke="#21262d"/>
+<text x="48" y="187.0" fill="#8b949e" text-anchor="end">+0.0%</text>
+<line x1="56" x2="700" y1="101.5" y2="101.5" stroke="#21262d"/>
+<text x="48" y="105.5" fill="#8b949e" text-anchor="end">+0.2%</text>
+<line x1="56" x2="700" y1="20.0" y2="20.0" stroke="#21262d"/>
+<text x="48" y="24.0" fill="#8b949e" text-anchor="end">+0.5%</text>
+<line x1="56" x2="700" y1="183.0" y2="183.0" stroke="#484f58" stroke-dasharray="4 4"/>
+<text x="56" y="370" fill="#8b949e">12 Dec 2026 07:58 UTC</text>
+<text x="700" y="370" fill="#8b949e" text-anchor="end">12 Dec 2026 07:58 UTC</text>
+<circle cx="56.0" cy="183.0" r="3.5" fill="#4f8cff"/>
+<rect x="716" y="25" width="10" height="10" rx="2" fill="#4f8cff"/>
+<text x="732" y="34" fill="#c9d1d9">Do nothing +0.0%</text>
+<circle cx="56.0" cy="193.6" r="3.5" fill="#27d796"/>
+<rect x="716" y="45" width="10" height="10" rx="2" fill="#27d796"/>
+<text x="732" y="54" fill="#c9d1d9">24h mean reversion -0.0%</text>
+<circle cx="56.0" cy="204.2" r="3.5" fill="#ff5d6c"/>
+<rect x="716" y="65" width="10" height="10" rx="2" fill="#ff5d6c"/>
+<text x="732" y="74" fill="#c9d1d9">Coin flip monkey -0.1%</text>
+<circle cx="56.0" cy="204.2" r="3.5" fill="#f5a524"/>
+<rect x="716" y="85" width="10" height="10" rx="2" fill="#f5a524"/>
+<text x="732" y="94" fill="#c9d1d9">7 day momentum -0.1%</text>
+<circle cx="56.0" cy="204.2" r="3.5" fill="#a78bfa"/>
+<rect x="716" y="105" width="10" height="10" rx="2" fill="#a78bfa"/>
+<text x="732" y="114" fill="#c9d1d9">Buy and hold BTC -0.1%</text>
+<circle cx="56.0" cy="204.2" r="3.5" fill="#22d3ee"/>
+<rect x="716" y="125" width="10" height="10" rx="2" fill="#22d3ee"/>
+<text x="732" y="134" fill="#c9d1d9">Funding carry -0.1%</text>
+</svg>
+<table><thead><tr><th>#</th><th>Agent</th><th>Type</th><th>Equity</th><th>Return</th><th>Max drawdown</th><th>Trades</th><th>Fees paid</th><th>Days live</th></tr></thead>
+<tbody><tr><td>1</td><td><b>Do nothing</b><div class='why'>Benchmark. Do nothing.</div></td><td>Benchmark</td><td>$10,000.00</td><td class='up'>+0.00%</td><td>0.00%</td><td>0</td><td>$0.00</td><td>0.0</td></tr><tr><td>2</td><td><b>24h mean reversion</b><div class='why'>Buy the worst 24 hour losers, short the best winners.</div></td><td>Rule</td><td>$9,996.75</td><td class='down'>-0.03%</td><td>0.03%</td><td>2</td><td>$3.25</td><td>0.0</td></tr><tr><td>3</td><td><b>Coin flip monkey</b><div class='why'>Random. Three coins, random direction. The monkey to beat.</div></td><td>Benchmark</td><td>$9,993.50</td><td class='down'>-0.06%</td><td>0.06%</td><td>3</td><td>$6.50</td><td>0.0</td></tr><tr><td>4</td><td><b>7 day momentum</b><div class='why'>Long the strongest 7 day performers.</div></td><td>Rule</td><td>$9,993.50</td><td class='down'>-0.06%</td><td>0.06%</td><td>3</td><td>$6.50</td><td>0.0</td></tr><tr><td>5</td><td><b>Buy and hold BTC</b><div class='why'>Benchmark. Buy bitcoin and hold.</div></td><td>Benchmark</td><td>$9,993.50</td><td class='down'>-0.07%</td><td>0.07%</td><td>1</td><td>$6.50</td><td>0.0</td></tr><tr><td>6</td><td><b>Funding carry</b><div class='why'>Short the coins with the highest funding, long the lowest.</div></td><td>Rule</td><td>$9,993.50</td><td class='down'>-0.07%</td><td>0.07%</td><td>4</td><td>$6.50</td><td>0.0</td></tr></tbody></table>
+<div class="box"><b>How to check this yourself.</b> Every decision is written to a hash chained ledger and committed to git before the next price arrives. Clone the repository and run <code>python -m nobacktest verify</code>.</div>
+<p>Paper money only. Nothing here is financial advice. <a href="https://github.com/adensvaz/nobacktest">Source and full ledger on GitHub</a>.</p>
+</main></body></html>

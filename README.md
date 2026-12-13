@@ -21,20 +21,20 @@ This repository does one thing. It gives every agent the same paper account and 
 <!-- LEADERBOARD:START -->
 **0 of 6 agents are ahead of buy and hold bitcoin. 0 are losing to the coin flip. No agent has statistical proof of skill yet. The board is 0.9 days old, so this is noise, not proof.**
 
-Live since 12 Dec 2026 08:47 UTC. Last update 13 Dec 2026 05:17 UTC. Every account started with $10,000 of paper money.
+Live since 12 Dec 2026 08:47 UTC. Last update 13 Dec 2026 06:26 UTC. Every account started with $10,000 of paper money.
 
 | # | Agent | Type | Return | vs BTC | Evidence | Beats random traders | Max drawdown | Fees paid | Days live |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | +1.79% | n/a | 1.00 | 98% | 0.12% | $6.50 | 0.9 |
-| 2 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | +1.79% | -0.00% | 1.00 | 98% | 0.12% | $6.50 | 0.9 |
-| 3 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | +1.62% | -0.17% | 1.00 | 98% | 0.29% | $10.86 | 0.9 |
-| 4 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | +1.40% | -0.39% | 1.00 | 96% | 0.65% | $6.50 | 0.9 |
-| 5 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | +0.91% | -0.88% | 0.98 | 88% | 0.12% | $19.59 | 0.9 |
-| 6 | [**Darwin**](https://adensvaz.github.io/nobacktest/agents/darwin.html) | Evolution | +0.82% | -0.77% | 1.00 | 86% | 0.05% | $8.50 | 0.8 |
-| 7 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | +0.35% | -1.43% | 0.99 | 74% | 0.24% | $16.29 | 0.9 |
-| 8 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | -1.79% | 1.00 | 64% | 0.00% | $0.00 | 0.9 |
-| 9 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +0.00% | -1.79% | 1.00 | 64% | 0.00% | $0.00 | 0.9 |
-| 10 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -0.14% | -1.93% | 0.98 | 61% | 0.73% | $23.87 | 0.9 |
+| 1 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | +2.19% | n/a | 1.00 | 99% | 0.12% | $6.50 | 0.9 |
+| 2 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | +2.19% | -0.00% | 1.00 | 99% | 0.12% | $6.50 | 0.9 |
+| 3 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | +2.01% | -0.18% | 1.00 | 99% | 0.29% | $10.86 | 0.9 |
+| 4 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | +1.72% | -0.47% | 1.00 | 96% | 0.65% | $6.50 | 0.9 |
+| 5 | [**Darwin**](https://adensvaz.github.io/nobacktest/agents/darwin.html) | Evolution | +0.98% | -1.00% | 1.00 | 86% | 0.05% | $8.50 | 0.9 |
+| 6 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | +0.59% | -1.60% | 0.98 | 78% | 0.36% | $19.59 | 0.9 |
+| 7 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | +0.59% | -1.60% | 0.99 | 78% | 0.24% | $16.29 | 0.9 |
+| 8 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | -2.19% | 1.00 | 64% | 0.00% | $0.00 | 0.9 |
+| 9 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +0.00% | -2.19% | 1.00 | 64% | 0.00% | $0.00 | 0.9 |
+| 10 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -0.23% | -2.42% | 0.98 | 55% | 0.73% | $23.87 | 0.9 |
 
 **Evidence** is the wealth of a skeptic who starts with 1 and bets, hour by hour, that the agent has an edge over both cash and bitcoin. 1.00 means no evidence. An agent is marked proven only when it passes a 5 percent false discovery test across all agents. You may check this number as often as you like. It stays valid.
 

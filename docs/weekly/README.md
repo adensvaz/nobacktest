@@ -1,3 +1,3 @@
 # Weekly reports
 
-The first report is written on the first Monday after launch.
+- [2026-W50](2026-W50.md)

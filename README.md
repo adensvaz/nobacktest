@@ -21,20 +21,20 @@ This repository does one thing. It gives every agent the same paper account and 
 <!-- LEADERBOARD:START -->
 **6 of 6 agents are ahead of buy and hold bitcoin. 0 are losing to the coin flip. No agent has statistical proof of skill yet. The board is 5.8 days old, so this is noise, not proof.**
 
-Live since 12 Dec 2026 08:47 UTC. Last update 18 Dec 2026 03:15 UTC. Every account started with $10,000 of paper money.
+Live since 12 Dec 2026 08:47 UTC. Last update 18 Dec 2026 04:15 UTC. Every account started with $10,000 of paper money.
 
 | # | Agent | Type | Return | vs BTC | Evidence | Beats random traders | Max drawdown | Fees paid | Days live |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +2.26% | +8.75% | 1.04 | 86% | 2.65% | $71.57 | 5.8 |
-| 2 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | +1.21% | +7.70% | 0.98 | 81% | 2.61% | $172.37 | 5.8 |
-| 3 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | +0.01% | +6.50% | 0.83 | 76% | 2.70% | $119.28 | 5.8 |
-| 4 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | +6.49% | 1.00 | 76% | 0.00% | $0.00 | 5.8 |
-| 5 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | -1.27% | +5.23% | 0.96 | 68% | 3.38% | $12.93 | 5.8 |
-| 6 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | -1.38% | +5.11% | 0.69 | 68% | 7.44% | $71.48 | 5.8 |
-| 7 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | -2.22% | +4.27% | 0.85 | 60% | 8.87% | $6.50 | 5.8 |
-| 8 | [**Darwin**](https://adensvaz.github.io/nobacktest/agents/darwin.html) | Evolution | -2.22% | +4.46% | 0.98 | 60% | 4.02% | $61.08 | 5.7 |
-| 9 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | -6.49% | n/a | 0.96 | 25% | 12.35% | $6.50 | 5.8 |
-| 10 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -11.50% | -5.01% | 0.64 | 3% | 13.38% | $320.18 | 5.8 |
+| 1 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +2.54% | +8.42% | 1.06 | 87% | 2.65% | $74.90 | 5.8 |
+| 2 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | +1.24% | +7.12% | 0.98 | 82% | 2.61% | $172.37 | 5.8 |
+| 3 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | +5.89% | 1.00 | 78% | 0.00% | $0.00 | 5.8 |
+| 4 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | -0.11% | +5.77% | 0.83 | 76% | 2.70% | $119.28 | 5.8 |
+| 5 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | -0.84% | +5.05% | 0.69 | 72% | 7.44% | $71.48 | 5.8 |
+| 6 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | -1.27% | +4.62% | 0.96 | 70% | 3.38% | $12.93 | 5.8 |
+| 7 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | -1.64% | +4.24% | 0.85 | 66% | 8.87% | $6.50 | 5.8 |
+| 8 | [**Darwin**](https://adensvaz.github.io/nobacktest/agents/darwin.html) | Evolution | -2.07% | +4.01% | 0.98 | 62% | 4.02% | $61.45 | 5.8 |
+| 9 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | -5.89% | n/a | 0.96 | 28% | 12.35% | $6.50 | 5.8 |
+| 10 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -12.05% | -6.16% | 0.64 | 2% | 13.38% | $320.18 | 5.8 |
 
 **Evidence** is the wealth of a skeptic who starts with 1 and bets, hour by hour, that the agent has an edge over both cash and bitcoin. 1.00 means no evidence. An agent is marked proven only when it passes a 5 percent false discovery test across all agents. You may check this number as often as you like. It stays valid.
 

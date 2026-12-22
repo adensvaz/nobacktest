@@ -21,20 +21,20 @@ This repository does one thing. It gives every agent the same paper account and 
 <!-- LEADERBOARD:START -->
 **6 of 6 agents are ahead of buy and hold bitcoin. 0 are losing to the coin flip. No agent has statistical proof of skill yet. The board is 9.7 days old, so this is noise, not proof.**
 
-Live since 12 Dec 2026 08:47 UTC. Last update 22 Dec 2026 00:31 UTC. Every account started with $10,000 of paper money.
+Live since 12 Dec 2026 08:47 UTC. Last update 22 Dec 2026 01:15 UTC. Every account started with $10,000 of paper money.
 
 | # | Agent | Type | Return | vs BTC | Evidence | Beats random traders | Max drawdown | Fees paid | Days live |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +2.79% | +7.98% | 1.07 | 95% | 2.65% | $101.70 | 9.7 |
-| 2 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | +1.50% | +6.69% | 0.86 | 92% | 2.70% | $210.10 | 9.7 |
-| 3 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | +1.47% | +6.66% | 0.64 | 92% | 7.44% | $93.99 | 9.7 |
-| 4 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | +1.04% | +6.23% | 0.96 | 89% | 2.61% | $307.84 | 9.7 |
-| 5 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | +0.75% | +5.94% | 0.80 | 86% | 8.87% | $6.50 | 9.7 |
-| 6 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | +5.19% | 0.96 | 83% | 0.00% | $0.00 | 9.7 |
-| 7 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | -1.27% | +3.92% | 0.89 | 79% | 3.38% | $12.93 | 9.7 |
-| 8 | [**Darwin**](https://adensvaz.github.io/nobacktest/agents/darwin.html) | Evolution | -2.05% | +3.33% | 0.96 | 76% | 4.02% | $102.05 | 9.6 |
-| 9 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | -5.19% | n/a | 0.96 | 54% | 12.35% | $6.50 | 9.7 |
-| 10 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -19.01% | -13.82% | 0.64 | 0% | 19.26% | $551.35 | 9.7 |
+| 1 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +2.79% | +8.44% | 1.07 | 94% | 2.65% | $101.70 | 9.7 |
+| 2 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | +1.17% | +6.81% | 0.85 | 88% | 2.70% | $213.39 | 9.7 |
+| 3 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | +1.14% | +6.78% | 0.97 | 88% | 2.61% | $311.12 | 9.7 |
+| 4 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | +0.74% | +6.39% | 0.63 | 88% | 7.44% | $93.99 | 9.7 |
+| 5 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | +0.04% | +5.69% | 0.80 | 84% | 8.87% | $6.50 | 9.7 |
+| 6 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | +5.65% | 0.98 | 84% | 0.00% | $0.00 | 9.7 |
+| 7 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | -1.27% | +4.38% | 0.90 | 80% | 3.38% | $12.93 | 9.7 |
+| 8 | [**Darwin**](https://adensvaz.github.io/nobacktest/agents/darwin.html) | Evolution | -2.22% | +3.61% | 0.96 | 76% | 4.02% | $102.05 | 9.7 |
+| 9 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | -5.65% | n/a | 0.96 | 52% | 12.35% | $6.50 | 9.7 |
+| 10 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -18.59% | -12.95% | 0.64 | 0% | 19.26% | $558.44 | 9.7 |
 
 **Evidence** is the wealth of a skeptic who starts with 1 and bets, hour by hour, that the agent has an edge over both cash and bitcoin. 1.00 means no evidence. An agent is marked proven only when it passes a 5 percent false discovery test across all agents. You may check this number as often as you like. It stays valid.
 

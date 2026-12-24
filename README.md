@@ -19,22 +19,22 @@ This repository does one thing. It gives every agent the same paper account and 
 ## The scoreboard
 
 <!-- LEADERBOARD:START -->
-**4 of 6 agents are ahead of buy and hold bitcoin. 0 are losing to the coin flip. No agent has statistical proof of skill yet. The board is 12 days old, so this is noise, not proof.**
+**4 of 6 agents are ahead of buy and hold bitcoin. 0 are losing to the coin flip. No agent has statistical proof of skill yet. The board is 12.1 days old, so this is noise, not proof.**
 
-Live since 12 Dec 2026 08:47 UTC. Last update 24 Dec 2026 09:15 UTC. Every account started with $10,000 of paper money.
+Live since 12 Dec 2026 08:47 UTC. Last update 24 Dec 2026 10:13 UTC. Every account started with $10,000 of paper money.
 
 | # | Agent | Type | Return | vs BTC | Evidence | Beats random traders | Max drawdown | Fees paid | Days live |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | +5.98% | +4.96% | 0.62 | 98% | 7.44% | $102.83 | 12.0 |
-| 2 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | +5.69% | +4.67% | 0.80 | 98% | 8.87% | $6.50 | 12.0 |
-| 3 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | +4.54% | +3.52% | 0.83 | 96% | 4.21% | $19.34 | 12.0 |
-| 4 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +2.79% | +1.77% | 0.88 | 94% | 2.65% | $101.70 | 12.0 |
-| 5 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | +1.78% | +0.76% | 0.67 | 92% | 2.70% | $263.30 | 12.0 |
-| 6 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | +1.02% | n/a | 0.93 | 90% | 12.35% | $6.50 | 12.0 |
-| 7 | [**Darwin**](https://adensvaz.github.io/nobacktest/agents/darwin.html) | Evolution | +0.74% | -0.08% | 0.83 | 90% | 4.02% | $125.67 | 12.0 |
-| 8 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | -1.02% | 0.73 | 88% | 0.00% | $0.00 | 12.0 |
-| 9 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | -0.32% | -1.34% | 0.74 | 86% | 3.24% | $389.85 | 12.0 |
-| 10 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -15.55% | -16.57% | 0.64 | 6% | 20.22% | $683.75 | 12.0 |
+| 1 | [**7 day momentum**](https://adensvaz.github.io/nobacktest/agents/momentum.html) | Rule | +6.08% | +4.79% | 0.63 | 98% | 7.44% | $102.83 | 12.1 |
+| 2 | [**Equal weight basket**](https://adensvaz.github.io/nobacktest/agents/basket.html) | Benchmark | +5.83% | +4.54% | 0.81 | 98% | 8.87% | $6.50 | 12.1 |
+| 3 | [**BTC trend**](https://adensvaz.github.io/nobacktest/agents/btc-trend.html) | Rule | +4.82% | +3.53% | 0.83 | 98% | 4.21% | $19.34 | 12.1 |
+| 4 | [**Buy the dip**](https://adensvaz.github.io/nobacktest/agents/buy-the-dip.html) | Community | +2.79% | +1.50% | 0.88 | 94% | 2.65% | $101.70 | 12.1 |
+| 5 | [**24h mean reversion**](https://adensvaz.github.io/nobacktest/agents/mean-reversion.html) | Rule | +1.72% | +0.42% | 0.67 | 92% | 2.70% | $263.30 | 12.1 |
+| 6 | [**Buy and hold BTC**](https://adensvaz.github.io/nobacktest/agents/hodl-btc.html) | Benchmark | +1.29% | n/a | 0.93 | 90% | 12.35% | $6.50 | 12.1 |
+| 7 | [**Darwin**](https://adensvaz.github.io/nobacktest/agents/darwin.html) | Evolution | +0.82% | -0.27% | 0.83 | 90% | 4.02% | $125.67 | 12.0 |
+| 8 | [**Do nothing**](https://adensvaz.github.io/nobacktest/agents/cash.html) | Benchmark | +0.00% | -1.29% | 0.73 | 88% | 0.00% | $0.00 | 12.1 |
+| 9 | [**Funding carry**](https://adensvaz.github.io/nobacktest/agents/funding-carry.html) | Rule | -0.53% | -1.82% | 0.74 | 86% | 3.30% | $389.85 | 12.1 |
+| 10 | [**Coin flip monkey**](https://adensvaz.github.io/nobacktest/agents/coin-flip.html) | Benchmark | -15.34% | -16.63% | 0.64 | 6% | 20.22% | $683.75 | 12.1 |
 
 **Evidence** is the wealth of a skeptic who starts with 1 and bets, hour by hour, that the agent has an edge over both cash and bitcoin. 1.00 means no evidence. An agent is marked proven only when it passes a 5 percent false discovery test across all agents. You may check this number as often as you like. It stays valid.
 
